@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Fix Mobile | Mobile Repair Shop</title>
+
+    <meta name="description" content="Quick Fix Mobile offers reliable mobile repair services and screen replacement at affordable prices.">
+
+    <style>
+
+        /* =========================
+           1. COLOR VARIABLES
+        ========================= */
+
+        :root {
+            --main-color: #1E3A8A;
+            --background-color: #F1F5F9;
+            --accent-color: #C2410C;
+            --text-color: #1F2937;
+            --white: #FFFFFF;
+        }
+
+
+        /* =========================
+           2. GENERAL STYLING
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           3. HEADER / NAVBAR
+        ========================= */
+
+        header {
+            background: var(--main-color);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #FDBA74;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #FDBA74;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           4. HERO SECTION
+        ========================= */
+
+        .hero {
+            background: var(--main-color);
+            color: var(--white);
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: #DBEAFE;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 13px 28px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #9A3412;
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           5. COMMON SECTION STYLE
+        ========================= */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            color: var(--main-color);
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #64748B;
+        }
+
+
+        /* =========================
+           6. SERVICES SECTION
+        ========================= */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            color: var(--main-color);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #64748B;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: var(--accent-color);
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           7. ABOUT SECTION
+        ========================= */
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .about-content h2 {
+            color: var(--main-color);
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           8. WHY CHOOSE US
+        ========================= */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .feature-box {
+            background: var(--white);
+            padding: 25px 15px;
+            border-radius: 10px;
+        }
+
+        .feature-box h3 {
+            color: var(--main-color);
+            margin-bottom: 8px;
+        }
+
+        .feature-box p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           9. CONTACT SECTION
+        ========================= */
+
+        .contact {
+            background: var(--main-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .contact p {
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .contact-btn:hover {
+            background: #9A3412;
+        }
+
+
+        /* =========================
+           10. FOOTER
+        ========================= */
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           11. MOBILE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: var(--main-color);
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            <div class="logo">
+                QUICK FIX <span>MOBILE</span>
+            </div>
+
+            <button class="menu-btn"
+                    id="menuBtn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="container">
+
+            <h1>Your Phone, Our Priority!</h1>
+
+            <p>
+                Welcome to Quick Fix Mobile.
+                We provide reliable and affordable
+                mobile repair services.
+                Give your phone a quick fix today!
+            </p>
+
+            <a href="#services" class="hero-btn">
+                Explore Our Services
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section id="services">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Our Services</h2>
+
+                <p>
+                    Quality mobile repair services
+                    at affordable prices.
+                </p>
+
+            </div>
+
+            <div class="services-grid">
+
+                <!-- SERVICE 1 -->
+
+                <div class="service-card">
+
+                    <div class="service-icon">📱</div>
+
+                    <h3>Screen Replacement</h3>
+
+                    <p>
+                        Broken or damaged mobile screen?
+                        We provide screen replacement services.
+                    </p>
+
+                    <div class="price">
+                        ₹1,500 - ₹2,000
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 2 -->
+
+                <div class="service-card">
+
+                    <div class="service-icon">🔧</div>
+
+                    <h3>Mobile Repair</h3>
+
+                    <p>
+                        Need help with your mobile phone?
+                        Visit our shop for repair assistance.
+                    </p>
+
+                    <div class="price">
+                        Contact for Price
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <div class="container">
+
+            <div class="about-content">
+
+                <h2>About Quick Fix Mobile</h2>
+
+                <p>
+                    Quick Fix Mobile is your friendly
+                    destination for mobile repair services.
+                    Our goal is to provide customers with
+                    reliable service and affordable pricing.
+                </p>
+
+                <p>
+                    Whether your phone has a broken screen
+                    or needs repair assistance, visit our
+                    shop and let us help you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Why Choose Us?</h2>
+
+                <p>
+                    We care about your mobile and your experience.
+                </p>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature-box">
+
+                    <h3>💰 Affordable Price</h3>
+
+                    <p>
+                        Quality service at reasonable prices.
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    <h3>🛠️ Reliable Service</h3>
+
+                    <p>
+                        Friendly repair assistance for customers.
+                    </p>
+
+                </div>
+
+                <div class="feature-box">
+
+                    <h3>🤝 Customer Care</h3>
+
+                    <p>
+                        We focus on customer satisfaction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <h2>Visit Our Shop Today!</h2>
+
+            <p>
+                Looking for a mobile screen replacement?
+                Visit Quick Fix Mobile and get your phone checked.
+            </p>
+
+            <a href="#home" class="contact-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span> Quick Fix Mobile.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Your Trusted Mobile Repair Shop.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
